@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eid Mubarak · shareable greeting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Quicksand", sans-serif;
+        min-height: 100vh;
+        background: radial-gradient(circle at 30% 20%, #1e4b5e, #0d2a38);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        position: relative;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "🌙✨🌟✨🌟";
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 2.8rem;
+        opacity: 0.2;
+        pointer-events: none;
+        rotate: -8deg;
+      }
+      body::after {
+        content: "🕌⭐✨⭐✨";
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: 3.2rem;
+        opacity: 0.15;
+        pointer-events: none;
+        transform: scaleX(-1);
+      }
+      .card {
+        max-width: 800px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        border-radius: 60px;
+        padding: 2.8rem 2.2rem;
+        box-shadow:
+          0 30px 50px rgba(0, 0, 0, 0.6),
+          inset 0 0 0 1px rgba(255, 215, 0, 0.3);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+      h1 {
+        font-size: 3.3rem;
+        font-weight: 700;
+        color: #f9e79f;
+        text-shadow:
+          0 0 10px #d4af37,
+          0 4px 12px #1a2a3a;
+        margin-bottom: 0.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      h1 span {
+        font-size: 3.2rem;
+        filter: drop-shadow(0 4px 4px black);
+      }
+      .greeting-block {
+        background: rgba(10, 30, 45, 0.7);
+        border-radius: 60px;
+        padding: 2.2rem 2rem 2rem 2rem;
+        margin: 2rem 0 2.2rem 0;
+        border: 1px solid #ffd966;
+        box-shadow:
+          0 10px 25px #00000050,
+          0 0 25px #f1c40f30;
+      }
+      .preloaded {
+        font-size: 1.5rem;
+        line-height: 1.5;
+        color: #fff8e7;
+        margin-bottom: 2rem;
+        quotes: "“" "”";
+        position: relative;
+        padding: 0 0.5rem;
+        font-style: italic;
+      }
+      .preloaded::before {
+        content: "“";
+        font-size: 3.5rem;
+        color: #f9e79f;
+        opacity: 0.4;
+        position: absolute;
+        left: -10px;
+        top: -15px;
+      }
+      .preloaded::after {
+        content: "”";
+        font-size: 3.5rem;
+        color: #f9e79f;
+        opacity: 0.4;
+        position: absolute;
+        right: -10px;
+        bottom: -30px;
+      }
+      .names-display {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem 2.5rem;
+        flex-wrap: wrap;
+        background: #1c3d4e80;
+        border-radius: 80px;
+        padding: 1rem 1.8rem;
+        border: 1px solid #f1c40f60;
+      }
+      .to-block,
+      .from-block {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 2rem;
+        font-weight: 600;
+      }
+      .label-badge {
+        background: #162f40;
+        padding: 0.3rem 1.2rem;
+        border-radius: 50px;
+        color: #f7dc6f;
+        font-size: 1.4rem;
+        border: 1px solid #f1c40f70;
+      }
+      .name-highlight {
+        background: #fef9e7;
+        color: #0b2d45;
+        padding: 0.5rem 1.8rem;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 2rem;
+        box-shadow: 0 4px 0 #b38f00;
+        border: 1px solid #f1c40f;
+        min-width: 140px;
+        text-align: center;
+      }
+      /* interactive sections (hidden in shared view) */
+      .input-panel,
+      .action-buttons,
+      .share-link {
+        transition: all 0.2s;
+      }
+      .input-panel {
+        margin: 2.2rem 0 1.8rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 2rem;
+      }
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        flex: 1 1 250px;
+      }
+      .input-group label {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #ffe69b;
+        background: #1d3b4e;
+        padding: 0.3rem 1.8rem;
+        border-radius: 40px;
+        border: 1px solid #ffd966;
+      }
+      .name-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid #ffd966c0;
+        border-radius: 80px;
+        padding: 0.9rem 1.5rem;
+        font-size: 1.3rem;
+        color: white;
+        outline: none;
+      }
+      .name-input:focus {
+        border-color: #ffe15e;
+        background: #1b4a60c0;
+        box-shadow: 0 0 20px #ffbf00;
+      }
+      .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1rem 0 0.5rem;
+      }
+      .btn {
+        background: #2e5a70;
+        border: none;
+        border-radius: 60px;
+        padding: 0.7rem 2rem;
+        font-family: "Quicksand", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #f9f3d9;
+        border: 1px solid #f1c40fa0;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #173542;
+        transition: 0.1s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+      .btn:hover {
+        background: #3c6f88;
+        border-color: #ffdb7c;
+      }
+      .share-link {
+        margin-top: 2rem;
+        background: #0f2c3870;
+        border-radius: 80px;
+        padding: 1rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        border: 1px dashed #ffd966;
+      }
+      #linkOutput {
+        background: #1f4a5d;
+        border-radius: 40px;
+        padding: 0.6rem 1.2rem;
+        color: #f9e79f;
+        font-size: 0.9rem;
+        word-break: break-all;
+        max-width: 300px;
+        border: 1px solid #f1c40f;
+      }
+      .copy-btn {
+        background: #3d6b42;
+        padding: 0.6rem 1.8rem;
+        font-size: 1rem;
+      }
+      .footer-hint {
+        margin-top: 25px;
+        font-size: 1.1rem;
+        color: #d4c2a2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-top: 1px solid #ffd96660;
+        padding-top: 20px;
+      }
+      /* shared view: extra button */
+      .create-own-btn {
+        margin-top: 2rem;
+        background: #3b6e50;
+        border: 1px solid #f1c40f;
+      }
+      /* hidden class */
+      .hidden {
+        display: none !important;
+      }
+      @media (max-width: 600px) {
+        .card {
+          padding: 2rem 1rem;
+        }
+        h1 {
+          font-size: 2.5rem;
+        }
+        .preloaded {
+          font-size: 1.2rem;
+        }
+        .names-display {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1><span>🌙</span> EID MUBARAK <span>✨</span></h1>
+
+      <div class="greeting-block">
+        <div class="preloaded">
+          May your day be filled with happiness, your heart with peace,<br />
+          and your home with the blessings of Eid.
+        </div>
+        <div class="names-display">
+          <div class="to-block">
+            <span class="label-badge">to</span>
+            <span class="name-highlight" id="toNameDisplay">friend</span>
+          </div>
+          <div class="from-block">
+            <span class="label-badge">from</span>
+            <span class="name-highlight" id="fromNameDisplay">you</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full editing section (hidden in shared view) -->
+      <div id="editorSection">
+        <div class="input-panel">
+          <div class="input-group">
+            <label for="toInput">🌷 To (receiver)</label>
+            <input
+              type="text"
+              id="toInput"
+              class="name-input"
+              placeholder="e.g. Amina"
+              value="friend"
+            />
+          </div>
+          <div class="input-group">
+            <label for="fromInput">🌟 From (sender)</label>
+            <input
+              type="text"
+              id="fromInput"
+              class="name-input"
+              placeholder="e.g. Yusuf"
+              value="you"
+            />
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn" id="swapBtn">🔄 Swap names</button>
+          <button class="btn" id="shareBtn">🔗 Create shareable link</button>
+        </div>
+
+        <div class="share-link" id="shareArea" style="display: none">
+          <span>🔊 Share this link:</span>
+          <div id="linkOutput"></div>
+          <button class="btn copy-btn" id="copyBtn">📋 Copy</button>
+        </div>
+      </div>
+
+      <!-- "Create your own" button, shown only in shared view -->
+      <div id="sharedViewBtnContainer" class="hidden">
+        <button class="btn create-own-btn" id="createOwnBtn">
+          ✨ Create your own greeting
+        </button>
+      </div>
+
+      <div class="footer-hint">
+        <span>✨</span> spread the joy <span>🌙</span>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // DOM elements
+        const toInput = document.getElementById("toInput");
+        const fromInput = document.getElementById("fromInput");
+        const toDisplay = document.getElementById("toNameDisplay");
+        const fromDisplay = document.getElementById("fromNameDisplay");
+        const swapBtn = document.getElementById("swapBtn");
+        const shareBtn = document.getElementById("shareBtn");
+        const shareArea = document.getElementById("shareArea");
+        const linkOutput = document.getElementById("linkOutput");
+        const copyBtn = document.getElementById("copyBtn");
+        const editorSection = document.getElementById("editorSection");
+        const sharedViewBtn = document.getElementById("sharedViewBtnContainer");
+        const createOwnBtn = document.getElementById("createOwnBtn");
+
+        // Helper to update displayed names
+        function updateNames() {
+          let toVal = toInput.value.trim();
+          let fromVal = fromInput.value.trim();
+          toDisplay.textContent = toVal === "" ? "friend" : toVal;
+          fromDisplay.textContent = fromVal === "" ? "you" : fromVal;
+        }
+
+        // Input events
+        toInput.addEventListener("input", updateNames);
+        fromInput.addEventListener("input", updateNames);
+
+        // Swap names
+        swapBtn.addEventListener("click", function () {
+          const temp = toInput.value;
+          toInput.value = fromInput.value;
+          fromInput.value = temp;
+          updateNames();
+        });
+
+        // Generate shareable link (base URL + params)
+        function generateLink() {
+          const baseUrl = window.location.href.split("?")[0];
+          const toVal = encodeURIComponent(toInput.value.trim() || "friend");
+          const fromVal = encodeURIComponent(fromInput.value.trim() || "you");
+          return `${baseUrl}?to=${toVal}&from=${fromVal}`;
+        }
+
+        // Show share area with link
+        shareBtn.addEventListener("click", function () {
+          const link = generateLink();
+          linkOutput.textContent = link;
+          shareArea.style.display = "flex";
+        });
+
+        // Copy link
+        copyBtn.addEventListener("click", function () {
+          const link = linkOutput.textContent;
+          if (link) {
+            navigator.clipboard
+              .writeText(link)
+              .then(() => {
+                alert("Link copied to clipboard! 📋");
+              })
+              .catch(() => {
+                alert("Could not copy. Please select and copy manually.");
+              });
+          }
+        });
+
+        // Create own button: redirect to base URL (remove params)
+        createOwnBtn.addEventListener("click", function () {
+          const baseUrl = window.location.href.split("?")[0];
+          window.location.href = baseUrl;
+        });
+
+        // Check URL parameters on load
+        function checkUrlForShared() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const toParam = urlParams.get("to");
+          const fromParam = urlParams.get("from");
+
+          // If both params exist (or at least one), we consider it a shared view
+          if (toParam !== null || fromParam !== null) {
+            // Populate inputs with decoded values (for consistency, but inputs will be hidden)
+            if (toParam) toInput.value = decodeURIComponent(toParam);
+            if (fromParam) fromInput.value = decodeURIComponent(fromParam);
+            updateNames(); // update display
+
+            // Hide the full editor section
+            editorSection.classList.add("hidden");
+            // Show the "create your own" button container
+            sharedViewBtn.classList.remove("hidden");
+          } else {
+            // Normal view: editor visible, create button hidden
+            editorSection.classList.remove("hidden");
+            sharedViewBtn.classList.add("hidden");
+            // Optionally hide share area initially
+            shareArea.style.display = "none";
+          }
+        }
+
+        // Initial load
+        checkUrlForShared();
+
+        // If user manually changes params while page is loaded? Not needed.
+      })();
+    </script>
+  </body>
+</html>
